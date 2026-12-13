@@ -98,3 +98,49 @@ its own regression testing.
   proposed date-and-purpose names.
 - Whether the D2L cleanup should be one change or several smaller changes
   grouped by subsystem.
+
+## Future work: Canvas engagement-quiz creation tool
+
+The grader currently reads Canvas data and generates grade-posting files, but it
+does not create Canvas quizzes. A creation tool would need to:
+
+1. Authenticate with a Canvas API token using the existing HTTP-client patterns
+   in `CompareCanvasAndWebsiteSchedules` and `ExportCanvasSurveyResponses`.
+2. Identify the target Canvas course, either from an explicit course ID or by
+   selecting a course by term/name.
+3. Create one Canvas quiz for each engagement assignment using Canvas's quiz
+   creation endpoint.
+4. Configure each quiz's title, due date, availability, point value, quiz
+   type, publishing state, and other required settings.
+5. Leave the quiz with zero questions; questions will be added manually later.
+6. Report the created Canvas quiz IDs and assignment IDs so they can be copied
+   back into the gradebook XML.
+7. Support a dry-run mode, clear error reporting, and safe handling of partial
+   failures so rerunning the tool does not silently create duplicates.
+
+The implementation should likely be a new command exposed through
+`GraderTools`, with a service class that accepts an injectable `HttpClient` so
+Canvas requests can be tested without contacting the live service. Tests should
+verify request methods, URLs, authentication headers, JSON payloads,
+pagination, response validation, and failure handling.
+
+Before implementation, decide whether the tool should create only the 20
+engagement quizzes or be a reusable general-purpose Canvas quiz creator.
+
+### Current scope for the Winter 2027 tool
+
+- Create only the 20 Winter 2027 engagement quizzes.
+- Locate the Canvas course by term/name, targeting Winter 2027.
+- Create empty quiz shells with zero questions; the questions will be added
+  manually later.
+- Set each quiz's availability start time to 10 minutes before its due date.
+- Leave every newly created quiz unpublished.
+- Provide a dry-run mode.
+- Detect likely duplicates before creating quizzes.
+- Read the Canvas API token from a token file.
+- Produce a CSV mapping engagement-assignment names to returned Canvas IDs.
+- Do not write Canvas IDs back to `winter2027.xml` automatically.
+
+The tool will use Classic Quizzes because the repository's existing Canvas code
+already reads the classic
+`/api/v1/courses/{course_id}/quizzes` endpoint.
