@@ -8,6 +8,7 @@ import edu.pdx.cs.joy.grader.canvas.CreateEngagementQuizzes;
 import edu.pdx.cs.joy.grader.canvas.ExportCanvasSurveyResponses;
 import edu.pdx.cs.joy.grader.canvas.GradesFromCanvasImporter;
 import edu.pdx.cs.joy.grader.canvas.RenameEngagementQuizzes;
+import edu.pdx.cs.joy.grader.canvas.UpdateProjectPoints;
 import edu.pdx.cs.joy.grader.gradebook.ui.GradeBookGUI;
 import edu.pdx.cs.joy.grader.poa.ui.PlanOfAttackGrader;
 import org.slf4j.LoggerFactory;
@@ -99,6 +100,9 @@ public class GraderTools {
       case "renameEngagementQuizzes":
         return RenameEngagementQuizzes.class;
 
+      case "updateProjectPoints":
+        return UpdateProjectPoints.class;
+
       default:
         usage("Unknown tool: " + tool);
         return null;
@@ -138,6 +142,7 @@ public class GraderTools {
     err.println("    exportCanvasSurveyResponses  Export End of Term Survey responses from a Canvas course");
     err.println("    createEngagementQuizzes      Create Winter 2027 engagement quizzes in Canvas");
     err.println("    renameEngagementQuizzes      Rename Winter 2027 engagement quizzes in Canvas");
+    err.println("    updateProjectPoints         Update Winter 2027 project point values in Canvas");
     err.println("  toolArg                        A command line argument to send to the tool");
     err.println();
 
