@@ -4,6 +4,7 @@
 
 - When evaluating a request, ask the developer questions about the acceptance criteria for request (a la "grill me")
 - Ask the developer if they would like an "execution plan" document.
+- The developer prefers to run Maven commands themselves.  Don't run Maven to validate changes.
 
 ## Build, test, and lint
 
