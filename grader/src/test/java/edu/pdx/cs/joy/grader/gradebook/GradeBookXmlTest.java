@@ -97,6 +97,51 @@ public class GradeBookXmlTest {
   }
 
   @Test
+  public void engagementAssignmentsArePersistedToXml() throws TransformerException, IOException, ParserException {
+    GradeBook book = new GradeBook("test");
+    String assignmentName = "2027-01-11 Preparation";
+    Assignment assignment = new Assignment(assignmentName, 0.5);
+    assignment.setType(Assignment.AssignmentType.ENGAGEMENT);
+    book.addAssignment(assignment);
+
+    GradeBook book2 = writeAndReadGradeBookAsXml(book);
+
+    assertThat(book2.getAssignment(assignmentName).getType(), equalTo(Assignment.AssignmentType.ENGAGEMENT));
+  }
+
+  @Test
+  public void engagementAssignmentTypeIsWrittenToXml() {
+    GradeBook book = new GradeBook("test");
+    book.addAssignment(new Assignment("engagement", 0.5)
+      .setType(Assignment.AssignmentType.ENGAGEMENT));
+
+    Document doc = XmlDumper.dumpGradeBook(book, new XmlHelper());
+
+    assertThat(doc, hasXPath("/gradebook/assignments/assignment/@type", equalTo("ENGAGEMENT")));
+  }
+
+  @Test
+  public void engagementAssignmentTypeIsParsedFromXml() throws ParserException {
+    String xml = """
+      <!DOCTYPE gradebook PUBLIC "-//Joy of Coding at PSU//DTD Grade Book//EN"
+        "http://www.cs.pdx.edu/~whitlock/dtds/gradebook.dtd">
+      <gradebook>
+        <name>test</name>
+        <assignments>
+          <assignment type="ENGAGEMENT">
+            <name>2027-01-11 Presence</name><points>0.5</points>
+          </assignment>
+        </assignments>
+        <students/>
+      </gradebook>
+      """;
+    XmlGradeBookParser parser = new XmlGradeBookParser(new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)));
+
+    assertThat(parser.parse().getAssignment("2027-01-11 Presence").getType(),
+      equalTo(Assignment.AssignmentType.ENGAGEMENT));
+  }
+
+  @Test
   public void xmlHasNewlinesButNotIndentation() throws TransformerException, IOException {
     GradeBook book = new GradeBook("test");
     Document doc = XmlDumper.dumpGradeBook(book, new XmlHelper());;
