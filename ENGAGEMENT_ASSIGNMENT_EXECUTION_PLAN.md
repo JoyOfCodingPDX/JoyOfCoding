@@ -16,8 +16,6 @@ gradebook XML, and displayed in student reports.
 - Engagement assignments will never participate in quiz-dropping logic.
 - Canvas names will likely include the date and survey purpose, for example:
   `2027-01-11 Preparation` and `2027-01-11 Presence`.
-- D2L is no longer used. Removing D2L-related code is a separate repository
-  cleanup effort, not part of the initial assignment-type implementation.
 
 ## Execution steps
 
@@ -58,7 +56,6 @@ gradebook XML, and displayed in student reports.
 - Confirm that Canvas assignment matching works with date-and-purpose names.
 - Ensure matched Canvas assignments receive their Canvas IDs.
 - Add focused tests for exact-name and existing fallback matching behavior.
-- Do not add D2L-specific behavior.
 
 ### 6. Add regression tests
 
@@ -83,22 +80,12 @@ command:
 ./mvnw --batch-mode verify --file pom.xml
 ```
 
-## Scope boundary: D2L cleanup
-
-Removing D2L-related code should be planned and executed separately. That work
-should first inventory D2L classes, parsers, commands, tests, documentation,
-and build references; then remove or replace them in a dedicated change with
-its own regression testing.
-
 ## Open implementation decisions
 
 - Whether engagement assignments should be created through a dedicated survey
   workflow or only through the existing assignment editor.
 - Whether Canvas matching needs a dedicated naming convention beyond the
   proposed date-and-purpose names.
-- Whether the D2L cleanup should be one change or several smaller changes
-  grouped by subsystem.
-
 ## Future work: Canvas engagement-quiz creation tool
 
 The grader currently reads Canvas data and generates grade-posting files, but it

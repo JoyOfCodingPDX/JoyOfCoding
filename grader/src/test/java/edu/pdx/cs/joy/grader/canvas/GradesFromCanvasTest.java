@@ -14,32 +14,32 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class GradesFromCanvasTest extends CanvasTestCase {
 
   @Test
-  public void noStudentInGradebookThatMatchesD2LStudent() {
+  public void noStudentInGradebookThatMatchesCanvasStudent() {
     GradesFromCanvas grades = new GradesFromCanvas();
-    GradesFromCanvas.CanvasStudent d2lStudent = createCanvasStudent();
-    grades.addStudent(d2lStudent);
+    GradesFromCanvas.CanvasStudent canvasStudent = createCanvasStudent();
+    grades.addStudent(canvasStudent);
 
     GradeBook book = new GradeBook("test");
     Student student = new Student("studentId");
-    student.setCanvasId("notD2LId");
+    student.setCanvasId("notCanvasId");
     book.addStudent(student);
 
-    assertThat(grades.findStudentInGradebookForCanvasStudent(d2lStudent, book).isPresent(), is(false));
+    assertThat(grades.findStudentInGradebookForCanvasStudent(canvasStudent, book).isPresent(), is(false));
   }
 
   @Test
   public void matchStudentByCanvasId() {
     GradesFromCanvas grades = new GradesFromCanvas();
-    String canvasId = "d2lId";
-    GradesFromCanvas.CanvasStudent d2lStudent = createCanvasStudent("firstName", "lastName", "logId", canvasId);
-    grades.addStudent(d2lStudent);
+    String canvasId = "canvasId";
+    GradesFromCanvas.CanvasStudent canvasStudent = createCanvasStudent("firstName", "lastName", "logId", canvasId);
+    grades.addStudent(canvasStudent);
 
     GradeBook book = new GradeBook("test");
     Student student = new Student("studentId");
     student.setCanvasId(canvasId);
     book.addStudent(student);
 
-    Optional<Student> found = grades.findStudentInGradebookForCanvasStudent(d2lStudent, book);
+    Optional<Student> found = grades.findStudentInGradebookForCanvasStudent(canvasStudent, book);
     assertThat(found.isPresent(), equalTo(true));
     assertThat(found.get(), equalTo(student));
   }
@@ -69,8 +69,8 @@ public class GradesFromCanvasTest extends CanvasTestCase {
     String canvasId = "canvasId";
 
     GradesFromCanvas grades = new GradesFromCanvas();
-    GradesFromCanvas.CanvasStudent d2lStudent = createCanvasStudent(firstName, lastName, "loginId", canvasId);
-    grades.addStudent(d2lStudent);
+    GradesFromCanvas.CanvasStudent canvasStudent = createCanvasStudent(firstName, lastName, "loginId", canvasId);
+    grades.addStudent(canvasStudent);
 
     GradeBook book = new GradeBook("test");
     Student student = new Student("studentId");
@@ -82,7 +82,7 @@ public class GradesFromCanvasTest extends CanvasTestCase {
     assertThat(student.getCanvasId(), is(nullValue()));
     assertThat(student.isDirty(), is(false));
 
-    assertThat(grades.findStudentInGradebookForCanvasStudent(d2lStudent, book).orElse(null), equalTo(student));
+    assertThat(grades.findStudentInGradebookForCanvasStudent(canvasStudent, book).orElse(null), equalTo(student));
     assertThat(student.getCanvasId(), equalTo(canvasId));
     assertThat(student.isDirty(), is(true));
   }
@@ -94,8 +94,8 @@ public class GradesFromCanvasTest extends CanvasTestCase {
     String canvasId = "canvasId";
 
     GradesFromCanvas grades = new GradesFromCanvas();
-    GradesFromCanvas.CanvasStudent d2lStudent = createCanvasStudent(firstName, lastName, "loginId", canvasId);
-    grades.addStudent(d2lStudent);
+    GradesFromCanvas.CanvasStudent canvasStudent = createCanvasStudent(firstName, lastName, "loginId", canvasId);
+    grades.addStudent(canvasStudent);
 
     GradeBook book = new GradeBook("test");
     Student student = new Student("studentId");
@@ -107,7 +107,7 @@ public class GradesFromCanvasTest extends CanvasTestCase {
     assertThat(student.getCanvasId(), is(nullValue()));
     assertThat(student.isDirty(), is(false));
 
-    assertThat(grades.findStudentInGradebookForCanvasStudent(d2lStudent, book).orElse(null), equalTo(student));
+    assertThat(grades.findStudentInGradebookForCanvasStudent(canvasStudent, book).orElse(null), equalTo(student));
     assertThat(student.getCanvasId(), equalTo(canvasId));
     assertThat(student.isDirty(), is(true));
   }
@@ -120,8 +120,8 @@ public class GradesFromCanvasTest extends CanvasTestCase {
     String canvasId = "canvasId";
 
     GradesFromCanvas grades = new GradesFromCanvas();
-    GradesFromCanvas.CanvasStudent d2lStudent = createCanvasStudent(nickName, lastName, "loginId", canvasId);
-    grades.addStudent(d2lStudent);
+    GradesFromCanvas.CanvasStudent canvasStudent = createCanvasStudent(nickName, lastName, "loginId", canvasId);
+    grades.addStudent(canvasStudent);
 
     GradeBook book = new GradeBook("test");
     Student student = new Student("studentId");
@@ -134,19 +134,19 @@ public class GradesFromCanvasTest extends CanvasTestCase {
     assertThat(student.getCanvasId(), is(nullValue()));
     assertThat(student.isDirty(), is(false));
 
-    assertThat(grades.findStudentInGradebookForCanvasStudent(d2lStudent, book).orElse(null), equalTo(student));
+    assertThat(grades.findStudentInGradebookForCanvasStudent(canvasStudent, book).orElse(null), equalTo(student));
     assertThat(student.getCanvasId(), equalTo(canvasId));
     assertThat(student.isDirty(), is(true));
   }
   @Test
-  public void matchStudentDifferentFirstAndLastNameButSameD2LId() {
+  public void matchStudentDifferentFirstAndLastNameButSameCanvasId() {
     String canvasId = "canvasId";
     String firstName = "firstName";
     String lastName = "lastName";
 
     GradesFromCanvas grades = new GradesFromCanvas();
-    GradesFromCanvas.CanvasStudent d2lStudent = createCanvasStudent(firstName, lastName, "loginId", canvasId);
-    grades.addStudent(d2lStudent);
+    GradesFromCanvas.CanvasStudent canvasStudent = createCanvasStudent(firstName, lastName, "loginId", canvasId);
+    grades.addStudent(canvasStudent);
 
     GradeBook book = new GradeBook("test");
     Student student = new Student("studentId");
@@ -159,7 +159,7 @@ public class GradesFromCanvasTest extends CanvasTestCase {
     assertThat(student.getCanvasId(), equalTo(canvasId));
     assertThat(student.isDirty(), is(false));
 
-    assertThat(grades.findStudentInGradebookForCanvasStudent(d2lStudent, book).orElse(null), equalTo(student));
+    assertThat(grades.findStudentInGradebookForCanvasStudent(canvasStudent, book).orElse(null), equalTo(student));
     assertThat(student.getCanvasId(), equalTo(canvasId));
     assertThat(student.isDirty(), is(false));
   }
@@ -182,9 +182,9 @@ public class GradesFromCanvasTest extends CanvasTestCase {
     GradesFromCanvas grades = new GradesFromCanvas();
     int canvasId = 1234;
     GradesFromCanvas.CanvasAssignment quiz = new GradesFromCanvas.CanvasAssignment(quizName, canvasId);
-    GradesFromCanvas.CanvasStudent d2lStudent = createCanvasStudent("first", "last", "loginId", "canvasId");
-    grades.addStudent(d2lStudent);
-    d2lStudent.setScore(quiz, 3.6);
+    GradesFromCanvas.CanvasStudent canvasStudent = createCanvasStudent("first", "last", "loginId", "canvasId");
+    grades.addStudent(canvasStudent);
+    canvasStudent.setScore(quiz, 3.6);
 
     GradeBook book = new GradeBook("test");
     Assignment assignment = new Assignment(quizName, 4.0);
@@ -196,15 +196,15 @@ public class GradesFromCanvasTest extends CanvasTestCase {
   }
 
   @Test
-  public void matchQuizWithPrefixThatIsTheSameAsQuizNameInD2L() {
+  public void matchQuizWithPrefixThatIsTheSameAsQuizNameInCanvas() {
     String quizName = "quizName";
 
     GradesFromCanvas grades = new GradesFromCanvas();
     int canvasId = 1234;
     GradesFromCanvas.CanvasAssignment quiz = new GradesFromCanvas.CanvasAssignment(quizName + " Quiz", canvasId);
-    GradesFromCanvas.CanvasStudent d2lStudent = createCanvasStudent();
-    grades.addStudent(d2lStudent);
-    d2lStudent.setScore(quiz, 3.6);
+    GradesFromCanvas.CanvasStudent canvasStudent = createCanvasStudent();
+    grades.addStudent(canvasStudent);
+    canvasStudent.setScore(quiz, 3.6);
 
     GradeBook book = new GradeBook("test");
     Assignment assignment = new Assignment(quizName, 4.0);
@@ -216,14 +216,14 @@ public class GradesFromCanvasTest extends CanvasTestCase {
   }
 
   @Test
-  public void matchQuizWithDescriptionPrefixThatIsTheSameAsQuizNameInD2L() {
+  public void matchQuizWithDescriptionPrefixThatIsTheSameAsQuizNameInCanvas() {
     String quizName = "quizName";
 
     GradesFromCanvas grades = new GradesFromCanvas();
-    GradesFromCanvas.CanvasStudent d2lStudent = createCanvasStudent();
+    GradesFromCanvas.CanvasStudent canvasStudent = createCanvasStudent();
     GradesFromCanvas.CanvasAssignment quiz = new GradesFromCanvas.CanvasAssignment(quizName + " Quiz", 1234);
-    grades.addStudent(d2lStudent);
-    d2lStudent.setScore(quiz, 3.6);
+    grades.addStudent(canvasStudent);
+    canvasStudent.setScore(quiz, 3.6);
 
     GradeBook book = new GradeBook("test");
     Assignment assignment = new Assignment("quiz0", 4.0);
@@ -239,11 +239,11 @@ public class GradesFromCanvasTest extends CanvasTestCase {
     String quizDescription = "Quiz Description";
 
     GradesFromCanvas grades = new GradesFromCanvas();
-    GradesFromCanvas.CanvasStudent d2lStudent = createCanvasStudent();
-    grades.addStudent(d2lStudent);
+    GradesFromCanvas.CanvasStudent canvasStudent = createCanvasStudent();
+    grades.addStudent(canvasStudent);
     String canvasQuizName = "Quiz 1: " + quizDescription + " (12345)";
     GradesFromCanvas.CanvasAssignment quiz = new GradesFromCanvas.CanvasAssignment(canvasQuizName, 12345);
-    d2lStudent.setScore(quiz, 3.6);
+    canvasStudent.setScore(quiz, 3.6);
 
     GradeBook book = new GradeBook("test");
     Assignment assignment = new Assignment("quiz1", 4.0);
