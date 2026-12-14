@@ -136,9 +136,6 @@ public class GraderTools {
     err.println("    compareCanvasAndWebsiteSchedules");
     err.println("                                 Compare assignment due dates in Canvas and the website schedule");
     err.println("    exportCanvasSurveyResponses  Export End of Term Survey responses from a Canvas course");
-    err.println("    createEngagementQuizzes      Create Winter 2027 engagement quizzes in Canvas");
-    err.println("    renameEngagementQuizzes      Rename Winter 2027 engagement quizzes in Canvas");
-    err.println("    updateProjectPoints         Update Winter 2027 project point values in Canvas");
     err.println("  toolArg                        A command line argument to send to the tool");
     err.println();
 
