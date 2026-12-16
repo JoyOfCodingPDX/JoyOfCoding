@@ -31,6 +31,81 @@ public class SummaryReportTest {
   }
 
   @Test
+  public void engagementAssignmentCountsTowardTotalAndAppearsInReport() {
+    GradeBook gradeBook = new GradeBook("test");
+    Assignment engagement = gradeBook.addAssignment(new Assignment("2027-01-11 Presence", 0.5)
+      .setType(Assignment.AssignmentType.ENGAGEMENT));
+    Student student = gradeBook.addStudent(new Student("student"))
+      .setGrade(engagement, 0.5);
+
+    String report = renderReport(gradeBook, student);
+
+    assertThat(report, containsString("2027-01-11 Presence"));
+    assertThat(report, containsString("0.5/0.5"));
+    assertThat(report, containsString("Total grade: 0.5/0.5"));
+  }
+
+  @Test
+  public void missingEngagementAssignmentIsReportedAfterItsDueDate(@TempDir File tempDirectory) throws IOException {
+    GradeBook gradeBook = new GradeBook("test");
+    Assignment engagement = gradeBook.addAssignment(new Assignment("2027-01-11 Preparation", 0.5)
+      .setType(Assignment.AssignmentType.ENGAGEMENT));
+    engagement.setDueDate(LocalDateTime.now().minusDays(1));
+
+    Student studentWithGrade = gradeBook.addStudent(new Student("studentWithGrade"))
+      .setEnrolledSection(Student.Section.UNDERGRADUATE)
+      .setGrade(engagement, 0.5);
+    Student studentWithMissingGrade = gradeBook.addStudent(new Student("studentWithMissingGrade"))
+      .setEnrolledSection(Student.Section.UNDERGRADUATE);
+
+    SummaryReport.dumpReports(gradeBook.getStudentIds(), gradeBook, tempDirectory, false);
+
+    File reportFile = getStudentReportFile(tempDirectory, studentWithMissingGrade);
+    String report = readTextFromFile(reportFile);
+    assertThat(report, containsString("2027-01-11 Preparation"));
+    assertThat(report, containsString("(MISSING GRADE)"));
+  }
+
+  @Test
+  public void engagementAssignmentIsNotDroppedAsLowestQuiz() {
+    GradeBook gradeBook = new GradeBook("test");
+    Assignment quiz = gradeBook.addAssignment(new Assignment("quiz1", 3.0)
+      .setType(Assignment.AssignmentType.QUIZ));
+    Assignment engagement = gradeBook.addAssignment(new Assignment("2027-01-11 Presence", 0.5)
+      .setType(Assignment.AssignmentType.ENGAGEMENT));
+    Student student = gradeBook.addStudent(new Student("student"))
+      .setGrade(quiz, 1.0)
+      .setGrade(engagement, 0.5);
+
+    String report = renderReport(gradeBook, student);
+
+    assertThat(report, containsString("Lowest Quiz grade dropped: quiz1"));
+    assertThat(report, containsString("Total grade: 0.5/0.5"));
+  }
+
+  @Test
+  public void optionalAssignmentRemainsExcludedFromTotal() {
+    GradeBook gradeBook = new GradeBook("test");
+    Assignment required = gradeBook.addAssignment(new Assignment("required", 2.0));
+    Assignment optional = gradeBook.addAssignment(new Assignment("optional", 1.0)
+      .setType(Assignment.AssignmentType.OPTIONAL));
+    Student student = gradeBook.addStudent(new Student("student"))
+      .setGrade(required, 2.0)
+      .setGrade(optional, 1.0);
+
+    String report = renderReport(gradeBook, student);
+
+    assertThat(report, containsString("optional (null) (OPTIONAL): 1.0/1.0"));
+    assertThat(report, containsString("Total grade: 2.0/2.0"));
+  }
+
+  private String renderReport(GradeBook gradeBook, Student student) {
+    StringWriter writer = new StringWriter();
+    SummaryReport.dumpReportTo(gradeBook, student, new PrintWriter(writer), false);
+    return writer.toString();
+  }
+
+  @Test
   public void reportsAreGeneratedInCorrectDirectories(@TempDir File tempDirectory) throws IOException {
     GradeBook gradeBook = new GradeBook("test");
     Assignment assignment = new Assignment("assignment", 4.0);

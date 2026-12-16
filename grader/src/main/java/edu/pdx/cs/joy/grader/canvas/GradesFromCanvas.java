@@ -46,18 +46,18 @@ public class GradesFromCanvas {
     book.setSectionName(student.getEnrolledSection(), canvasStudent.getSection());
   }
 
-  private boolean studentIdIsSameAsLoginId(CanvasStudent d2lStudent, Student student) {
-    return d2lStudent.getLoginId().equals(student.getId());
+  private boolean studentIdIsSameAsLoginId(CanvasStudent canvasStudent, Student student) {
+    return canvasStudent.getLoginId().equals(student.getId());
   }
 
-  private boolean haveSameFirstAndLastNameIgnoringCase(CanvasStudent d2lStudent, Student student) {
-    return d2lStudent.getFirstName().equalsIgnoreCase(student.getFirstName()) &&
-      d2lStudent.getLastName().equalsIgnoreCase(student.getLastName());
+  private boolean haveSameFirstAndLastNameIgnoringCase(CanvasStudent canvasStudent, Student student) {
+    return canvasStudent.getFirstName().equalsIgnoreCase(student.getFirstName()) &&
+      canvasStudent.getLastName().equalsIgnoreCase(student.getLastName());
   }
 
-  private boolean haveSameNickAndLastNameIgnoringCase(CanvasStudent d2lStudent, Student student) {
-    return d2lStudent.getFirstName().equalsIgnoreCase(student.getNickName()) &&
-      d2lStudent.getLastName().equalsIgnoreCase(student.getLastName());
+  private boolean haveSameNickAndLastNameIgnoringCase(CanvasStudent canvasStudent, Student student) {
+    return canvasStudent.getFirstName().equalsIgnoreCase(student.getNickName()) &&
+      canvasStudent.getLastName().equalsIgnoreCase(student.getLastName());
   }
 
   private boolean haveSameCanvasId(CanvasStudent canvasStudent, Student student) {

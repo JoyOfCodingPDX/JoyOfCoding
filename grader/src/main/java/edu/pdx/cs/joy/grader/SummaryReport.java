@@ -119,7 +119,9 @@ public class SummaryReport {
         best += assignment.getPoints();
       }
 
-      total += score;
+      if (assignment.getType() != Assignment.AssignmentType.OPTIONAL) {
+        total += score;
+      }
     }
 
     if (lowestQuiz != null) {

@@ -47,7 +47,7 @@ number of late days allowed in the class -->
 points it is worth, a type, a due date, and some optional notes -->
 <!ELEMENT assignment (name, description?, points, canvas-id?, due-date?, notes*)>
 <!ATTLIST assignment
-  type         (PROJECT | QUIZ | OTHER | POA | OPTIONAL)  #REQUIRED
+  type         (PROJECT | QUIZ | OTHER | POA | OPTIONAL | ENGAGEMENT)  #REQUIRED
   project-type (APP_CLASSES | TEXT_FILE | PRETTY_PRINT | KOANS | XML | DATABASE | REST | ANDROID | AI_ASSISTED)  #IMPLIED
 >
 
@@ -62,7 +62,7 @@ points it is worth, a type, a due date, and some optional notes -->
 address, social security number, a major, some grades, some late
 assignments, and some notes -->
 <!ELEMENT student (id, firstName?, lastName?, nickName?, email?, ssn?,
-                   major?, canvas-id?, github-user-name?, d2l-id?, letter-grade?, grades?, late?, resubmitted?, notes?)>
+                   major?, canvas-id?, github-user-name?, letter-grade?, grades?, late?, resubmitted?, notes?)>
 <!ATTLIST student
           enrolled-section (undergraduate | graduate) #IMPLIED
 >
@@ -77,7 +77,6 @@ assignments, and some notes -->
 <!ELEMENT major (#PCDATA)>
 <!ELEMENT canvas-id (#PCDATA)>
 <!ELEMENT github-user-name (#PCDATA)>
-<!ELEMENT d2l-id (#PCDATA)>
 <!ELEMENT letter-grade (#PCDATA)>
 <!ELEMENT grades (grade*)>
 <!ELEMENT late (name*)>
