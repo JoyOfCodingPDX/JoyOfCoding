@@ -8,7 +8,7 @@
   <body>
     <menu ref="parent"/>
     <menu ref="modules"/>
-    <menu ref="reports"/>
+    <menu ref="reports" inherit="top"/>
   </body>
   <custom>
     <fluidoSkin>

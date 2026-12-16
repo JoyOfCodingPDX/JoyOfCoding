@@ -64,6 +64,7 @@
 
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <site.base.url>https://joyofcodingpdx.github.io/JoyOfCoding/</site.base.url>
         <pmd.version>7.30.0</pmd.version>
 
         <junit.version>6.1.3</junit.version>
@@ -556,8 +557,8 @@
           <artifactId>maven-site-plugin</artifactId>
           <version>3.22.0</version>
           <configuration>
-            <!-- Prevent child modules from overwriting parent's index.html -->
-            <topSiteURL>.</topSiteURL>
+            <!-- Stage each module relative to the root site. -->
+            <topSiteURL>${site.base.url}</topSiteURL>
           </configuration>
         </plugin>
         <plugin>
@@ -673,9 +674,9 @@
   </reporting>
   <distributionManagement>
     <site>
-      <id>gh-pages</id>
+      <id>github-pages</id>
       <name>GitHub Pages</name>
-      <url>scm:git:git@github.com:JoyOfCodingPDX/JoyOfCoding.git</url>
+      <url>${site.base.url}</url>
     </site>
     <snapshotRepository>
       <id>central</id>
