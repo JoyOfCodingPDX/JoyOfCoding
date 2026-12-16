@@ -63,11 +63,4 @@
     <connection>scm:git:git@github.com:JoyOfCodingPDX/JoyOfCoding.git/kata</connection>
   </scm>
 
-  <distributionManagement>
-    <site>
-      <id>gh-pages</id>
-      <name>GitHub Pages</name>
-      <url>git:ssh://git@github.com/JoyOfCodingPDX/JoyOfCoding.git?gh-pages#</url>
-    </site>
-  </distributionManagement>
 </project>
