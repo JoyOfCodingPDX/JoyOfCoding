@@ -77,10 +77,5 @@
         <enabled>true</enabled>
       </snapshots>
     </repository>
-    <site>
-      <id>gh-pages</id>
-      <name>GitHub Pages</name>
-      <url>scm:git:git@github.com:JoyOfCodingPDX/JoyOfCoding.git/projects-parent/originals-parent</url>
-    </site>
   </distributionManagement>
 </project>
