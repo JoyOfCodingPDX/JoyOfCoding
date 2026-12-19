@@ -246,6 +246,10 @@ public class XmlDumper extends XmlHelper {
         assignmentNode.setAttribute("type", "POA");
         break;
 
+      case ENGAGEMENT:
+        assignmentNode.setAttribute("type", "ENGAGEMENT");
+        break;
+
       default:
         throw new IllegalArgumentException("Can't handle assignment " +
           "type " + type);
@@ -286,6 +290,10 @@ public class XmlDumper extends XmlHelper {
 
         case ANDROID:
           assignmentNode.setAttribute("project-type", "ANDROID");
+          break;
+
+        case AI_ASSISTED:
+          assignmentNode.setAttribute("project-type", "AI_ASSISTED");
           break;
 
         default:

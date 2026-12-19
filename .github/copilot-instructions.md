@@ -1,5 +1,11 @@
 # JoyOfCoding repository instructions
 
+## AI Assistance
+
+- When evaluating a request, ask the developer questions about the acceptance criteria for request (a la "grill me")
+- Ask the developer if they would like an "execution plan" document.
+- The developer prefers to run Maven commands themselves.  Don't run Maven to validate changes.
+
 ## Build, test, and lint
 
 - Use the Maven Wrapper from the repository root. The CI build is `./mvnw --batch-mode verify --file pom.xml`; it runs unit tests, integration tests, and the configured JaCoCo reporting. CI runs this with JDK 21 and 24. The reactor enforces Java 21, except `projects-parent/projects`, which deliberately compiles Java 8-compatible APIs.

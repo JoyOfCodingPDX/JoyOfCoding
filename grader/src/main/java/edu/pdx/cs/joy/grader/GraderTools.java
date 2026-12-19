@@ -4,8 +4,11 @@ import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.Logger;
 import com.google.common.annotations.VisibleForTesting;
 import edu.pdx.cs.joy.grader.canvas.CompareCanvasAndWebsiteSchedules;
+import edu.pdx.cs.joy.grader.canvas.CreateEngagementQuizzes;
 import edu.pdx.cs.joy.grader.canvas.ExportCanvasSurveyResponses;
 import edu.pdx.cs.joy.grader.canvas.GradesFromCanvasImporter;
+import edu.pdx.cs.joy.grader.canvas.RenameEngagementQuizzes;
+import edu.pdx.cs.joy.grader.canvas.UpdateProjectPoints;
 import edu.pdx.cs.joy.grader.gradebook.ui.GradeBookGUI;
 import edu.pdx.cs.joy.grader.poa.ui.PlanOfAttackGrader;
 import org.slf4j.LoggerFactory;
@@ -70,9 +73,6 @@ public class GraderTools {
       case "generateGradeSummary":
         return SummaryReport.class;
 
-      case "htmlForSurveyResults":
-        return SurveyResponsesFromD2LGenerator.class;
-
       case "fixAndroidZips":
         return AndroidZipFixer.class;
 
@@ -90,6 +90,15 @@ public class GraderTools {
 
       case "exportCanvasSurveyResponses":
         return ExportCanvasSurveyResponses.class;
+
+      case "createEngagementQuizzes":
+        return CreateEngagementQuizzes.class;
+
+      case "renameEngagementQuizzes":
+        return RenameEngagementQuizzes.class;
+
+      case "updateProjectPoints":
+        return UpdateProjectPoints.class;
 
       default:
         usage("Unknown tool: " + tool);
@@ -120,7 +129,6 @@ public class GraderTools {
     err.println("    mailFileToStudent            Email text files to students");
     err.println("    gradePOAs                    Tool for downloading and grading POAs");
     err.println("    generateGradeSummary         Generate grade summary report for one or more students");
-    err.println("    htmlForSurveyResults         Generate an html file for the responses to a D2L survey");
     err.println("    fixAndroidZips               Fix zip files for the Android project to work with grading script");
     err.println("    projectTimeEstimates         Generate markdown that summarizes the estimated project hours");
     err.println("    generateStudentInitialsFile  Generate a list of student initials from a grade book");

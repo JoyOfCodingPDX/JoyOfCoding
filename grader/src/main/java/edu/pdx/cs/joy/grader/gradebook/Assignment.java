@@ -18,9 +18,10 @@ public class Assignment extends NotableImpl {
   public enum AssignmentType {
     PROJECT,
     QUIZ,
-    OTHER,
     POA,
-    OPTIONAL
+    ENGAGEMENT,
+    OPTIONAL,
+    OTHER
   }
 
 
@@ -31,6 +32,7 @@ public class Assignment extends NotableImpl {
     PRETTY_PRINT,
     XML,
     DATABASE,
+    AI_ASSISTED,
     REST,
     ANDROID
   }
@@ -145,7 +147,7 @@ public class Assignment extends NotableImpl {
     err.println("  -points points        Points assignment is worth");
     err.println("  -description desc     Description of assignment");
     err.println("  -type type            Type of assignment " +
-                "(PROJECT, QUIZ, or OTHER)");
+                "(PROJECT, QUIZ, OTHER, POA, OPTIONAL, or ENGAGEMENT)");
     err.println("  -note note            Note about assignment");
     err.println("\n");
     System.exit(1);
@@ -219,6 +221,9 @@ public class Assignment extends NotableImpl {
             break;
           case "OPTIONAL":
             type = AssignmentType.OPTIONAL;
+            break;
+          case "ENGAGEMENT":
+            type = AssignmentType.ENGAGEMENT;
             break;
           default:
             err.println("** Invalid type: " + args[i]);

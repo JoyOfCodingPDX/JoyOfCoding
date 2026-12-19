@@ -236,15 +236,6 @@ public class StudentXmlTest {
   }
 
   @Test
-  void canParseOldXmlFileWithD2LId() throws ParserException {
-    XmlStudentParser parser = new XmlStudentParser(readTextResource("studentWithD2LId.xml"));
-    Student student = parser.parseStudent();
-    assertThat(student, notNullValue());
-    assertThat(student.getId(), equalTo("studentId"));
-    assertThat(student.getCanvasId(), nullValue());
-  }
-
-  @Test
   void gitHubUserNameIsPersisted() throws ParserException, TransformerException {
     String gitHubUserName = "gitHubUserName";
     Student student = new Student("studentId");

@@ -160,6 +160,9 @@ public class XmlGradeBookParser extends XmlHelper {
       case "POA":
         assignment.setType(Assignment.AssignmentType.POA);
         break;
+      case "ENGAGEMENT":
+        assignment.setType(Assignment.AssignmentType.ENGAGEMENT);
+        break;
       default:
         throw new ParserException("Unknown assignment type: " + type);
     }
@@ -199,6 +202,10 @@ public class XmlGradeBookParser extends XmlHelper {
 
         case "ANDROID":
           assignment.setProjectType(Assignment.ProjectType.ANDROID);
+          break;
+
+        case "AI_ASSISTED":
+          assignment.setProjectType(Assignment.ProjectType.AI_ASSISTED);
           break;
 
         default:

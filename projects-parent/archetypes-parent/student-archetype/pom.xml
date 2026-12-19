@@ -5,11 +5,11 @@
   <parent>
     <artifactId>archetypes-parent</artifactId>
     <groupId>io.github.davidwhitlock.joy</groupId>
-    <version>2.2.7-SNAPSHOT</version>
+    <version>2.2.7</version>
   </parent>
 
   <artifactId>student-archetype</artifactId>
-  <version>2.3.7-SNAPSHOT</version>
+  <version>2.3.7</version>
   <packaging>maven-archetype</packaging>
 
   <name>Archetype for Student project</name>
@@ -77,10 +77,5 @@
         <enabled>true</enabled>
       </snapshots>
     </repository>
-    <site>
-      <id>gh-pages</id>
-      <name>GitHub Pages</name>
-      <url>scm:git:git@github.com:JoyOfCodingPDX/JoyOfCoding.git/projects-parent/originals-parent</url>
-    </site>
   </distributionManagement>
 </project>

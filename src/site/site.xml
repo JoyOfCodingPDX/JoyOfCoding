@@ -3,12 +3,12 @@
   <skin>
     <groupId>org.apache.maven.skins</groupId>
     <artifactId>maven-fluido-skin</artifactId>
-    <version>1.11.0</version>
+    <version>2.1.0</version>
   </skin>
   <body>
     <menu ref="parent"/>
     <menu ref="modules"/>
-    <menu ref="reports"/>
+    <menu ref="reports" inherit="top"/>
   </body>
   <custom>
     <fluidoSkin>
@@ -21,11 +21,6 @@
         <ribbonOrientation>right</ribbonOrientation>
         <ribbonColor>black</ribbonColor>
       </gitHub>
-      <twitter>
-        <user>agilevalentine</user>
-<!--        <showUser>true</showUser>-->
-<!--        <showFollowers>true</showFollowers>-->
-      </twitter>
     </fluidoSkin>
   </custom>
 </project>

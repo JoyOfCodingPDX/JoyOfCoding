@@ -27,6 +27,7 @@ public class AssignmentPanel extends JPanel {
   private static final String OTHER = "Other";
   private static final String OPTIONAL = "Optional";
   private static final String POA = "POA";
+  private static final String ENGAGEMENT = "Engagement";
 
   static final String DATE_TIME_FORMAT_PATTERN = "M/d/yyyy h:mm a";
   static final DateTimeFormatter DATE_TIME_FORMAT = DateTimeFormatter.ofPattern(DATE_TIME_FORMAT_PATTERN);
@@ -117,6 +118,7 @@ public class AssignmentPanel extends JPanel {
     this.typeBox.addItem(POA);
     this.typeBox.addItem(OTHER);
     this.typeBox.addItem(OPTIONAL);
+    this.typeBox.addItem(ENGAGEMENT);
     fields.add(this.typeBox);
   }
 
@@ -185,6 +187,9 @@ public class AssignmentPanel extends JPanel {
 
     } else if (type == Assignment.AssignmentType.POA) {
       this.typeBox.setSelectedItem(POA);
+
+    } else if (type == Assignment.AssignmentType.ENGAGEMENT) {
+      this.typeBox.setSelectedItem(ENGAGEMENT);
 
     } else {
       String s = "Invalid assignment type: " + type;
@@ -272,6 +277,9 @@ public class AssignmentPanel extends JPanel {
         break;
       case POA:
         assign.setType(Assignment.AssignmentType.POA);
+        break;
+      case ENGAGEMENT:
+        assign.setType(Assignment.AssignmentType.ENGAGEMENT);
         break;
       default:
         String s = "Unknown assignment type: " + type;
