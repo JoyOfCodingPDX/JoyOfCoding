@@ -100,23 +100,38 @@ zero activity from missing roster data.
 Instructor-authored commits must not appear in student sections or unmatched
 author diagnostics.
 
-## Implementation approach
+## Incremental implementation approach
 
-1. Add focused domain types/helpers for schedule labels and qualifying commit
-   records if existing classes do not fit cleanly.
-2. Add a local Git history reader that invokes or otherwise uses Git's normal
-   repository semantics without contacting GitHub.
-3. Reuse `GradeBook`, `Student`, and `XmlGradeBookParser` for roster loading.
-4. Reuse the existing JSON-P dependencies and schedule parsing conventions.
-5. Add the command dispatch and usage text to `GraderTools`.
-6. Generate HTML with proper escaping for names, author names, schedule text,
-   and commit subjects.
-7. Add focused unit tests for argument validation, schedule label extraction,
-   author matching, instructor-commit exclusion, merge exclusion, author-time
-   Pacific conversion, ordering, unmatched-author diagnostics, zero-commit
-   students, and HTML escaping.
-8. Add a command-level test using `InvokeMainTestCase` if the command's main
-   method is tested directly, following repository conventions.
+Work in small, independently testable increments:
+
+1. **Add the command shell.** Register `githubCommitsReport` in `GraderTools`,
+   validate exactly four positional arguments, and add usage/error tests.
+2. **Add the local Git history reader.** Read commits reachable from `HEAD`,
+   capture author name, author timestamp, parent count, and one-line subject,
+   and exclude merge commits and instructor-authored commits. Test with
+   temporary Git repositories.
+3. **Produce the first HTML output.** Render a deliberately minimal report
+   directly from the Git records, grouped by author and Pacific-local date.
+   Include commit times and subjects, sort newest first, escape dynamic text,
+   and write only after successful analysis. This milestone intentionally uses
+   Git author names rather than the gradebook roster and has no schedule labels.
+4. **Add report-domain aggregation.** Separate Git extraction from report data
+   so later roster and schedule enrichment does not require rewriting the
+   renderer. Add ordering, duplicate-message, and empty-result tests.
+5. **Integrate gradebook parsing.** Reuse `GradeBook`, `Student`, and
+   `XmlGradeBookParser` to map exact normalized Git author names to student
+   GitHub usernames. Add zero-commit students, unmatched/ambiguous diagnostics
+   at the beginning of the report, and tests for instructor exclusion and
+   identity matching.
+6. **Integrate schedule parsing.** Reuse the existing JSON-P dependencies and
+   schedule parsing conventions to map indexed `meetings[]` and
+   `lectures[].topics.pairing`/`mobbing` entries to date labels. Add labels
+   without filtering commits by date or changed files.
+7. **Complete the command-level behavior.** Add the full end-to-end test using
+   `InvokeMainTestCase` if appropriate, verify malformed-input and output-file
+   failure behavior, and update the command usage documentation.
+8. **Run final validation.** Run the targeted grader tests after each step,
+   then the full grader module tests and reactor verification.
 
 ## Validation
 
