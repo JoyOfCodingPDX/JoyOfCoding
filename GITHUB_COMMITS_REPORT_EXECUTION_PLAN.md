@@ -49,7 +49,8 @@ matches must also be reported rather than silently assigned.
 
 ### Git history
 
-Read local Git history only. Include commits authored by matched students and
+Read local Git history only. Exclude commits authored by the instructor
+(`David Whitlock`) and include commits authored by matched students. Also
 exclude every merge commit (a commit with more than one parent). Do not filter
 by changed files, branch names beyond the current `HEAD`, commit message, or
 date. Include commits from any calendar date, including dates on which no class
@@ -96,6 +97,9 @@ conclusions.
 Include students with no qualifying commits so the instructor can distinguish
 zero activity from missing roster data.
 
+Instructor-authored commits must not appear in student sections or unmatched
+author diagnostics.
+
 ## Implementation approach
 
 1. Add focused domain types/helpers for schedule labels and qualifying commit
@@ -108,8 +112,9 @@ zero activity from missing roster data.
 6. Generate HTML with proper escaping for names, author names, schedule text,
    and commit subjects.
 7. Add focused unit tests for argument validation, schedule label extraction,
-   author matching, merge exclusion, author-time Pacific conversion, ordering,
-   unmatched-author diagnostics, zero-commit students, and HTML escaping.
+   author matching, instructor-commit exclusion, merge exclusion, author-time
+   Pacific conversion, ordering, unmatched-author diagnostics, zero-commit
+   students, and HTML escaping.
 8. Add a command-level test using `InvokeMainTestCase` if the command's main
    method is tested directly, following repository conventions.
 
