@@ -18,8 +18,10 @@ import java.util.Locale;
  */
 public class GitHubCommitsReport {
   private static final ZoneId PACIFIC_TIME_ZONE = ZoneId.of("America/Los_Angeles");
-  private static final DateTimeFormatter PACIFIC_DATE_TIME_FORMAT =
-    DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss z", Locale.US);
+  private static final DateTimeFormatter PACIFIC_DATE_FORMAT =
+    DateTimeFormatter.ofPattern("EEE MMMM d, uuuu", Locale.US);
+  private static final DateTimeFormatter PACIFIC_TIME_FORMAT =
+    DateTimeFormatter.ofPattern("h:mm a", Locale.US);
 
   public static void main(String[] args) {
     try {
@@ -64,12 +66,12 @@ public class GitHubCommitsReport {
       writer.printf("    <p>%s</p>%n", escapeHtml(author.authorName()));
       writer.println("    <ul>");
       for (GitCommitReport.DayReport day : author.days()) {
-        writer.printf("      <li>%s%n", day.date());
+        writer.printf("      <li>%s%n", PACIFIC_DATE_FORMAT.format(day.date()));
         writer.println("        <ul>");
         for (GitHistoryReader.GitCommit commit : day.commits()) {
           String timestamp = commit.authorTime()
             .atZoneSameInstant(PACIFIC_TIME_ZONE)
-            .format(PACIFIC_DATE_TIME_FORMAT);
+            .format(PACIFIC_TIME_FORMAT);
           writer.printf("          <li>%s &mdash; %s</li>%n",
             escapeHtml(timestamp),
             escapeHtml(commit.subject()));

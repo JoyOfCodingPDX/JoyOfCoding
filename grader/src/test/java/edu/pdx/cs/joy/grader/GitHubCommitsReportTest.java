@@ -67,8 +67,8 @@ public class GitHubCommitsReportTest {
     assertThat(html, containsString("Read 1 commits from the Git repository."));
     assertThat(html, containsString("Alice Student"));
     assertThat(html, containsString("<p>Alice Student</p>"));
-    assertThat(html, containsString("<li>2026-07-29"));
-    assertThat(html, containsString("2026-07-29 14:30:00 PDT"));
+    assertThat(html, containsString("<li>Wed July 29, 2026"));
+    assertThat(html, containsString("2:30 PM"));
     assertThat(html, containsString("Added &lt;thing&gt;"));
     assertThat(html, not(containsString("<h1>")));
     assertThat(html, not(containsString("<h2>")));
