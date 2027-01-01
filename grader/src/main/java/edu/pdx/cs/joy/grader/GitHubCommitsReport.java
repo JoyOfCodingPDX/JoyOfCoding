@@ -44,6 +44,11 @@ public class GitHubCommitsReport {
 
   @VisibleForTesting
   static String generateHtml(List<GitHistoryReader.GitCommit> commits) {
+    return generateHtml(GitCommitReport.create(commits));
+  }
+
+  @VisibleForTesting
+  static String generateHtml(GitCommitReport.Report report) {
     StringWriter stringWriter = new StringWriter();
     PrintWriter writer = new PrintWriter(stringWriter);
     writer.println("<!DOCTYPE html>");
@@ -54,18 +59,23 @@ public class GitHubCommitsReport {
     writer.println("  </head>");
     writer.println("  <body>");
     writer.println("    <h1>GitHub Commits Report</h1>");
-    writer.printf("    <p>Read %d commits from the Git repository.</p>%n", commits.size());
-    writer.println("    <ul>");
-    for (GitHistoryReader.GitCommit commit : commits) {
-      String timestamp = commit.authorTime()
-        .atZoneSameInstant(PACIFIC_TIME_ZONE)
-        .format(PACIFIC_DATE_TIME_FORMAT);
-      writer.printf("      <li>%s &mdash; %s &mdash; %s</li>%n",
-        escapeHtml(commit.authorName()),
-        escapeHtml(timestamp),
-        escapeHtml(commit.subject()));
+    writer.printf("    <p>Read %d commits from the Git repository.</p>%n", report.commitCount());
+    for (GitCommitReport.AuthorReport author : report.authors()) {
+      writer.printf("    <h2>%s</h2>%n", escapeHtml(author.authorName()));
+      for (GitCommitReport.DayReport day : author.days()) {
+        writer.printf("    <h3>%s</h3>%n", day.date());
+        writer.println("    <ul>");
+        for (GitHistoryReader.GitCommit commit : day.commits()) {
+          String timestamp = commit.authorTime()
+            .atZoneSameInstant(PACIFIC_TIME_ZONE)
+            .format(PACIFIC_DATE_TIME_FORMAT);
+          writer.printf("      <li>%s &mdash; %s</li>%n",
+            escapeHtml(timestamp),
+            escapeHtml(commit.subject()));
+        }
+        writer.println("    </ul>");
+      }
     }
-    writer.println("    </ul>");
     writer.println("  </body>");
     writer.println("</html>");
     writer.flush();
