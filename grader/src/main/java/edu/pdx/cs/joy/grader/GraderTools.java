@@ -50,7 +50,8 @@ public class GraderTools {
     logger.setLevel(Level.DEBUG);
   }
 
-  private static Class getToolClass(String tool) {
+  @VisibleForTesting
+  static Class getToolClass(String tool) {
     switch (tool) {
       case "gradebook":
         return GradeBookGUI.class;
@@ -100,6 +101,9 @@ public class GraderTools {
       case "updateProjectPoints":
         return UpdateProjectPoints.class;
 
+      case "githubCommitsReport":
+        return GitHubCommitsReport.class;
+
       default:
         usage("Unknown tool: " + tool);
         return null;
@@ -136,6 +140,7 @@ public class GraderTools {
     err.println("    compareCanvasAndWebsiteSchedules");
     err.println("                                 Compare assignment due dates in Canvas and the website schedule");
     err.println("    exportCanvasSurveyResponses  Export End of Term Survey responses from a Canvas course");
+    err.println("    githubCommitsReport          Generate a report of student GitHub commits");
     err.println("  toolArg                        A command line argument to send to the tool");
     err.println();
 
