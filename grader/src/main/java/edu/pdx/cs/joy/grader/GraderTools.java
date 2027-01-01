@@ -50,7 +50,8 @@ public class GraderTools {
     logger.setLevel(Level.DEBUG);
   }
 
-  private static Class getToolClass(String tool) {
+  @VisibleForTesting
+  static Class getToolClass(String tool) {
     switch (tool) {
       case "gradebook":
         return GradeBookGUI.class;

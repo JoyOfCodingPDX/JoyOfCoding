@@ -2,18 +2,83 @@ package edu.pdx.cs.joy.grader;
 
 import com.google.common.annotations.VisibleForTesting;
 
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.io.StringWriter;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Locale;
+
 /**
  * Generates an HTML report of student GitHub commits.
  */
 public class GitHubCommitsReport {
+  private static final ZoneId PACIFIC_TIME_ZONE = ZoneId.of("America/Los_Angeles");
+  private static final DateTimeFormatter PACIFIC_DATE_TIME_FORMAT =
+    DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss z", Locale.US);
 
   public static void main(String[] args) {
     try {
-      parseArguments(args);
+      Arguments arguments = parseArguments(args);
+      new GitHubCommitsReport().run(arguments);
 
-    } catch (IllegalArgumentException ex) {
+    } catch (IOException | InterruptedException | IllegalArgumentException ex) {
       usage(ex.getMessage());
     }
+  }
+
+  private void run(Arguments arguments) throws IOException, InterruptedException {
+    run(arguments, new GitHistoryReader());
+  }
+
+  @VisibleForTesting
+  void run(Arguments arguments, GitHistoryReader historyReader) throws IOException, InterruptedException {
+    List<GitHistoryReader.GitCommit> commits = historyReader.read(Path.of(arguments.repositoryDirectory()));
+    String html = generateHtml(commits);
+    Files.writeString(Path.of(arguments.outputHtml()), html, StandardCharsets.UTF_8);
+  }
+
+  @VisibleForTesting
+  static String generateHtml(List<GitHistoryReader.GitCommit> commits) {
+    StringWriter stringWriter = new StringWriter();
+    PrintWriter writer = new PrintWriter(stringWriter);
+    writer.println("<!DOCTYPE html>");
+    writer.println("<html>");
+    writer.println("  <head>");
+    writer.println("    <meta charset=\"UTF-8\">");
+    writer.println("    <title>GitHub Commits Report</title>");
+    writer.println("  </head>");
+    writer.println("  <body>");
+    writer.println("    <h1>GitHub Commits Report</h1>");
+    writer.printf("    <p>Read %d commits from the Git repository.</p>%n", commits.size());
+    writer.println("    <ul>");
+    for (GitHistoryReader.GitCommit commit : commits) {
+      String timestamp = commit.authorTime()
+        .atZoneSameInstant(PACIFIC_TIME_ZONE)
+        .format(PACIFIC_DATE_TIME_FORMAT);
+      writer.printf("      <li>%s &mdash; %s &mdash; %s</li>%n",
+        escapeHtml(commit.authorName()),
+        escapeHtml(timestamp),
+        escapeHtml(commit.subject()));
+    }
+    writer.println("    </ul>");
+    writer.println("  </body>");
+    writer.println("</html>");
+    writer.flush();
+    return stringWriter.toString();
+  }
+
+  private static String escapeHtml(String text) {
+    return text
+      .replace("&", "&amp;")
+      .replace("<", "&lt;")
+      .replace(">", "&gt;")
+      .replace("\"", "&quot;")
+      .replace("'", "&#39;");
   }
 
   @VisibleForTesting

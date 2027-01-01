@@ -106,31 +106,31 @@ Work in small, independently testable increments:
 
 1. **Add the command shell.** Register `githubCommitsReport` in `GraderTools`,
    validate exactly four positional arguments, and add usage/error tests.
-2. **Add the local Git history reader.** Read commits reachable from `HEAD`,
-   capture author name, author timestamp, parent count, and one-line subject,
-   and exclude merge commits and instructor-authored commits. Test with
-   temporary Git repositories.
-3. **Produce the first HTML output.** Render a deliberately minimal report
-   directly from the Git records, grouped by author and Pacific-local date.
-   Include commit times and subjects, sort newest first, escape dynamic text,
-   and write only after successful analysis. This milestone intentionally uses
-   Git author names rather than the gradebook roster and has no schedule labels.
-4. **Add report-domain aggregation.** Separate Git extraction from report data
+2. **Add the local Git history reader and raw-record HTML.** Read commits
+   reachable from `HEAD`, capture author name, author timestamp, parent count,
+   and one-line subject, and exclude merge commits and instructor-authored
+   commits. Initially test the command-output parser with synthetic Git output
+   rather than creating temporary repositories; add real repository integration
+   coverage later if command invocation or Git behavior requires it. Generate a
+   deliberately simple HTML file with one ungrouped entry per parsed commit,
+   showing the author, Pacific-local timestamp, and subject. Do not group,
+   sort, apply schedule labels, or use the gradebook yet.
+3. **Add report-domain aggregation.** Separate Git extraction from report data
    so later roster and schedule enrichment does not require rewriting the
    renderer. Add ordering, duplicate-message, and empty-result tests.
-5. **Integrate gradebook parsing.** Reuse `GradeBook`, `Student`, and
+4. **Integrate gradebook parsing.** Reuse `GradeBook`, `Student`, and
    `XmlGradeBookParser` to map exact normalized Git author names to student
    GitHub usernames. Add zero-commit students, unmatched/ambiguous diagnostics
    at the beginning of the report, and tests for instructor exclusion and
    identity matching.
-6. **Integrate schedule parsing.** Reuse the existing JSON-P dependencies and
+5. **Integrate schedule parsing.** Reuse the existing JSON-P dependencies and
    schedule parsing conventions to map indexed `meetings[]` and
    `lectures[].topics.pairing`/`mobbing` entries to date labels. Add labels
    without filtering commits by date or changed files.
-7. **Complete the command-level behavior.** Add the full end-to-end test using
+6. **Complete the command-level behavior.** Add the full end-to-end test using
    `InvokeMainTestCase` if appropriate, verify malformed-input and output-file
    failure behavior, and update the command usage documentation.
-8. **Run final validation.** Run the targeted grader tests after each step,
+7. **Run final validation.** Run the targeted grader tests after each step,
    then the full grader module tests and reactor verification.
 
 ## Validation
