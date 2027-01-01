@@ -58,23 +58,26 @@ public class GitHubCommitsReport {
     writer.println("    <title>GitHub Commits Report</title>");
     writer.println("  </head>");
     writer.println("  <body>");
-    writer.println("    <h1>GitHub Commits Report</h1>");
+    writer.println("    <p>GitHub Commits Report</p>");
     writer.printf("    <p>Read %d commits from the Git repository.</p>%n", report.commitCount());
     for (GitCommitReport.AuthorReport author : report.authors()) {
-      writer.printf("    <h2>%s</h2>%n", escapeHtml(author.authorName()));
+      writer.printf("    <p>%s</p>%n", escapeHtml(author.authorName()));
+      writer.println("    <ul>");
       for (GitCommitReport.DayReport day : author.days()) {
-        writer.printf("    <h3>%s</h3>%n", day.date());
-        writer.println("    <ul>");
+        writer.printf("      <li>%s%n", day.date());
+        writer.println("        <ul>");
         for (GitHistoryReader.GitCommit commit : day.commits()) {
           String timestamp = commit.authorTime()
             .atZoneSameInstant(PACIFIC_TIME_ZONE)
             .format(PACIFIC_DATE_TIME_FORMAT);
-          writer.printf("      <li>%s &mdash; %s</li>%n",
+          writer.printf("          <li>%s &mdash; %s</li>%n",
             escapeHtml(timestamp),
             escapeHtml(commit.subject()));
         }
-        writer.println("    </ul>");
+        writer.println("        </ul>");
+        writer.println("      </li>");
       }
+      writer.println("    </ul>");
     }
     writer.println("  </body>");
     writer.println("</html>");

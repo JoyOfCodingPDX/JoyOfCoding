@@ -14,6 +14,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class GitHubCommitsReportTest {
@@ -65,9 +66,13 @@ public class GitHubCommitsReportTest {
     String html = Files.readString(output);
     assertThat(html, containsString("Read 1 commits from the Git repository."));
     assertThat(html, containsString("Alice Student"));
-    assertThat(html, containsString("<h3>2026-07-29</h3>"));
+    assertThat(html, containsString("<p>Alice Student</p>"));
+    assertThat(html, containsString("<li>2026-07-29"));
     assertThat(html, containsString("2026-07-29 14:30:00 PDT"));
     assertThat(html, containsString("Added &lt;thing&gt;"));
+    assertThat(html, not(containsString("<h1>")));
+    assertThat(html, not(containsString("<h2>")));
+    assertThat(html, not(containsString("<h3>")));
   }
 
   @Test
